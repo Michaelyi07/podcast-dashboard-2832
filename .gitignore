@@ -1,0 +1,11 @@
+*.log
+delivery_brief.md
+dist/
+npm_install.log
+precheck_bak/
+preview.log
+solution_text.txt
+node_modules/
+*.pyc
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,7 @@
+[PASS] AC1: metric cards and trend chart change with the range (7d vs 30d unit assertions)
+       
+[PASS] AC2: ranking table sorted by completion rate produces correct results (unit test)
+       
+[PASS] AC3: no external CDN/resource references in dist/ (fail-closed scan)
+       zero external resource references in dist/
+ALL GATES: PASS
