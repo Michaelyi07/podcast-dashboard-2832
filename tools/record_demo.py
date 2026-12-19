@@ -38,7 +38,7 @@ def main() -> None:
 
         # 2. switch to last 30 days (recorded): cards + trend chart change
         page.click('[data-testid="range-selector"]')
-        page.get_by_text("Last 30 days", exact=True).click()
+        page.get_by_text("近 30 天", exact=True).click()
         page.wait_for_timeout(2000)
         page.screenshot(path=str(EVIDENCE / "screenshot_full_30d.png"), full_page=True)
 
@@ -53,7 +53,7 @@ def main() -> None:
         page.wait_for_selector(".t-drawer", state="detached", timeout=15000)
         page.wait_for_timeout(500)
         page.click('[data-testid="range-selector"]')
-        page.get_by_text("Last 7 days", exact=True).click()
+        page.get_by_text("近 7 天", exact=True).click()
         page.wait_for_timeout(2000)
 
         video = page.video

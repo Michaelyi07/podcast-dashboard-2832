@@ -8,16 +8,16 @@ const { Text } = Typography;
 
 function fmt(v: number, key: MetricCardValue["key"]): string {
   if (key === "avgCompletionRate") return `${(v * 100).toFixed(1)}%`;
-  return v.toLocaleString("en-US");
+  return v.toLocaleString("zh-CN");
 }
 
 function Delta({ pct }: { pct: number | null }) {
-  if (pct === null) return <Tag theme="default">vs prev: —</Tag>;
+  if (pct === null) return <Tag theme="default">环比: —</Tag>;
   const theme = pct > 0 ? "danger" : pct < 0 ? "success" : "default";
   const arrow = pct > 0 ? "▲" : pct < 0 ? "▼" : "＝";
   return (
     <Tag theme={theme}>
-      {arrow} {Math.abs(pct).toFixed(1)}% vs prev
+      {arrow} {Math.abs(pct).toFixed(1)}% 环比
     </Tag>
   );
 }
@@ -40,7 +40,7 @@ export default function MetricCards({ metrics }: { metrics: MetricCardValue[] })
       <div style={{ marginTop: 8 }}>
         <MetricDefinitions />
         <Text theme="secondary" style={{ marginLeft: 8 }}>
-          All values recompute from the mock fixtures when the range or column filter changes.
+          时间范围或栏目筛选变化时，所有数值均由 mock 数据即时重算。
         </Text>
       </div>
     </>

@@ -1,11 +1,8 @@
-=== Command: npx jest (repo root)
-=== Environment: Node v22.23.4 / jest 29.7.0 / ts-jest 29.2.5 / Windows Server
-
 PASS tests/metrics.test.ts
 PASS tests/ranking.test.ts
 
 Test Suites: 2 passed, 2 total
-Tests:       16 passed, 16 total
+Tests:       17 passed, 17 total
 Snapshots:   0 total
-Time:        1.791 s
+Time:        1.295 s
 Ran all test suites.

@@ -1,25 +1,21 @@
-# Metric Definitions — Podcast Episode Dashboard
+# 播客单期指标口径说明
 
-Mirrors the in-app "Data definitions" dialog opened from the link below the
-metric cards. All values recompute from the mock fixtures when the range or
-column filter changes.
+与指标卡下方「数据口径说明」链接打开的应用内弹窗内容保持一致。时间范围或
+栏目筛选变化时，所有数值均由 mock 数据即时重算。
 
-| Field | Definition |
+| 字段 | 口径 |
 |---|---|
-| Play count | `SUM(daily.plays)` over the selected window across non-deleted episodes after the column filter |
-| Unique listeners | `SUM(daily.uniqueListeners)`; daily deduplicated listeners aggregated across the window |
-| Total listening duration (s) | `SUM(daily.listeningSeconds)` in seconds over the selected window |
-| Average completion rate | `SUM(finishedSeconds) / SUM(listeningSeconds)` over the window; episodes with zero playback seconds contribute rate 0 and never divide by zero |
-| New subscriptions | `SUM(daily.newSubscriptions)` over the selected window |
-| Connection requests | `SUM(daily.connectionRequests)` over the selected window |
-| Period-over-period | Current window value compared with the previous equally long window; `-` when the previous window has no data |
-| Externally hosted episodes | Externally hosted — only page and external link clicks are counted. |
+| 播放量 | 所选窗口内、经栏目筛选且未删除节目的每日播放量总和 |
+| 独立听众 | 每日去重听众在窗口内的聚合值 |
+| 收听时长（秒） | 所选窗口内每日收听秒数总和 |
+| 平均完成率 | 窗口内 完成秒数合计 / 收听秒数合计；播放秒数为 0 的节目按 0 计入，永不除零 |
+| 新增订阅 | 所选窗口内每日新增订阅总和 |
+| 连接请求数 | 所选窗口内每日连接请求总和 |
+| 环比 | 当前窗口值与等长的上一周期窗口比较；上一周期无数据时显示「—」（返工轮 1：mock 已补上一周期 2029-12-02..2029-12-31 数据，环比有实际数值） |
+| 外部托管节目 | 外部托管，仅统计页面与外链点击 |
 
-Additional conventions:
+其他约定：
 
-- "Last 7 / 30 days" is anchored to the mock dataset end date (2030-01-30) so
-  every number is deterministic and traceable to the fixtures.
-- Ranking: completion rate = finished seconds / played seconds; sorting runs
-  before pagination; ties broken by episode_id.
-- Detail drawer: daily plays series, source distribution bar chart, 10-tier
-  retention curve (D1..D10), and direct vs assisted conversion counts.
+- 「近 7 / 30 天」以 mock 数据集锚点日期（2030-01-30）为基准，所有数值确定且可追溯到 fixtures。
+- 排行：完成率 = 完成秒数 / 播放秒数；先排序后分页；并列按 episode_id 决胜。
+- 详情抽屉：每日播放量序列、来源分布条形图、10 档留存曲线（D1..D10）、直连/助推转化数。

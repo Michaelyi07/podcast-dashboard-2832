@@ -36,8 +36,14 @@ describe("range switching recomputes metric cards from mock data", () => {
     expect(last7.find((m) => m.key === "plays")!.deltaPct).toBeCloseTo(6.1, 1);
   });
 
-  test("30d window has no previous data -> delta null (rendered as '-')", () => {
-    expect(last30.find((m) => m.key === "plays")!.deltaPct).toBeNull();
+  test("rework round 1: every 7d card has a real period-over-period value (no '-')", () => {
+    for (const m of last7) expect(m.deltaPct).not.toBeNull();
+  });
+
+  test("rework round 1: 30d window has previous-window data -> all six deltas are real numbers", () => {
+    // previous 30d window (2029-12-02..2029-12-31) = 850/day * 30 = 25500 plays
+    for (const m of last30) expect(m.deltaPct).not.toBeNull();
+    expect(last30.find((m) => m.key === "plays")!.deltaPct).toBeCloseTo(9.8, 1); // (28000-25500)/25500
   });
 
   test("soft-deleted episode rows are excluded from every aggregation", () => {

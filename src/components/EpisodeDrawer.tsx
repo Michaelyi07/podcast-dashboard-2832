@@ -1,5 +1,4 @@
-/** Detail drawer: daily series, source distribution bar, 10-tier retention
- * curve, and direct vs assisted conversion counts. */
+/** 详情抽屉：每日序列、来源分布条形图、10 档留存曲线、直连/助推转化数。 */
 import { Descriptions, Drawer, Tag, Typography } from "tdesign-react";
 import * as echarts from "echarts";
 import TrendChart from "./TrendChart";
@@ -19,25 +18,25 @@ export default function EpisodeDrawer({
   const d = selectDrawer(episode);
 
   const dailyOption: echarts.EChartsOption = {
-    title: { text: "Daily plays", left: "center", textStyle: { fontSize: 13 } },
+    title: { text: "每日播放量", left: "center", textStyle: { fontSize: 13 } },
     tooltip: { trigger: "axis" },
     grid: { top: 40, left: 48, right: 24, bottom: 28 },
     xAxis: { type: "category", data: d.daily.dates },
     yAxis: { type: "value" },
-    series: [{ type: "line", name: "plays", data: d.daily.plays, smooth: true }],
+    series: [{ type: "line", name: "播放量", data: d.daily.plays, smooth: true }],
   };
 
   const sourceOption: echarts.EChartsOption = {
-    title: { text: "Source distribution", left: "center", textStyle: { fontSize: 13 } },
+    title: { text: "来源分布", left: "center", textStyle: { fontSize: 13 } },
     tooltip: {},
     grid: { top: 40, left: 90, right: 24, bottom: 28 },
     xAxis: { type: "value" },
     yAxis: { type: "category", data: d.sources.map((s) => s.name) },
-    series: [{ type: "bar", name: "count", data: d.sources.map((s) => s.count) }],
+    series: [{ type: "bar", name: "次数", data: d.sources.map((s) => s.count) }],
   };
 
   const retentionOption: echarts.EChartsOption = {
-    title: { text: "10-tier retention curve", left: "center", textStyle: { fontSize: 13 } },
+    title: { text: "10 档留存曲线", left: "center", textStyle: { fontSize: 13 } },
     tooltip: { trigger: "axis" },
     grid: { top: 40, left: 48, right: 24, bottom: 28 },
     xAxis: { type: "category", data: d.retention.map((r) => r.tier) },
@@ -45,7 +44,7 @@ export default function EpisodeDrawer({
     series: [
       {
         type: "line",
-        name: "retention",
+        name: "留存率",
         data: d.retention.map((r) => r.rate),
         smooth: true,
         areaStyle: { opacity: 0.15 },
@@ -55,7 +54,7 @@ export default function EpisodeDrawer({
 
   return (
     <Drawer
-      header={`Episode detail — ${d.title}`}
+      header={`单期详情 — ${d.title}`}
       visible={true}
       onClose={onClose}
       size="720px"
@@ -64,12 +63,12 @@ export default function EpisodeDrawer({
     >
       {d.externallyHosted && (
         <div style={{ marginBottom: 12 }}>
-          <Tag theme="warning">Externally hosted — only page and external link clicks are counted.</Tag>
+          <Tag theme="warning">外部托管，仅统计页面与外链点击</Tag>
         </div>
       )}
       <Descriptions column={2} bordered>
-        <Descriptions.DescriptionsItem label="Direct conversions">{d.directConversions}</Descriptions.DescriptionsItem>
-        <Descriptions.DescriptionsItem label="Assisted conversions">{d.assistedConversions}</Descriptions.DescriptionsItem>
+        <Descriptions.DescriptionsItem label="直连转化数">{d.directConversions}</Descriptions.DescriptionsItem>
+        <Descriptions.DescriptionsItem label="助推转化数">{d.assistedConversions}</Descriptions.DescriptionsItem>
       </Descriptions>
       <div style={{ marginTop: 12 }}>
         <TrendChart option={dailyOption} height={220} ariaLabel="daily plays series" />
@@ -80,7 +79,7 @@ export default function EpisodeDrawer({
       <div style={{ marginTop: 12 }}>
         <TrendChart option={retentionOption} height={220} ariaLabel="10-tier retention curve" />
       </div>
-      <Text theme="secondary">All series come from the mock fixtures for this episode.</Text>
+      <Text theme="secondary">全部序列均来自该期的 mock 数据。</Text>
     </Drawer>
   );
 }

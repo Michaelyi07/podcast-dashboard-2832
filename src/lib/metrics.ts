@@ -87,12 +87,12 @@ export function selectMetrics(
   const prevRate = completionRate(prev);
 
   const cards: MetricCardValue[] = [
-    { key: "plays", label: "Play count", value: sum(cur, (r) => r.plays), deltaPct: pct(sum(cur, (r) => r.plays), prevPlays) },
-    { key: "uniqueListeners", label: "Unique listeners", value: sum(cur, (r) => r.uniqueListeners), deltaPct: pct(sum(cur, (r) => r.uniqueListeners), prevPlays > 0 ? sum(prev, (r) => r.uniqueListeners) : null) },
-    { key: "listeningSeconds", label: "Total listening duration (s)", value: curPlayed, deltaPct: pct(curPlayed, prevPlays > 0 ? sum(prev, (r) => r.listeningSeconds) : null) },
-    { key: "avgCompletionRate", label: "Average completion rate", value: Number(curRate.toFixed(4)), deltaPct: pct(curRate, prevPlays > 0 ? prevRate : null) },
-    { key: "newSubscriptions", label: "New subscriptions", value: sum(cur, (r) => r.newSubscriptions), deltaPct: pct(sum(cur, (r) => r.newSubscriptions), prevPlays > 0 ? sum(prev, (r) => r.newSubscriptions) : null) },
-    { key: "connectionRequests", label: "Connection requests", value: sum(cur, (r) => r.connectionRequests), deltaPct: pct(sum(cur, (r) => r.connectionRequests), prevPlays > 0 ? sum(prev, (r) => r.connectionRequests) : null) },
+    { key: "plays", label: "播放量", value: sum(cur, (r) => r.plays), deltaPct: pct(sum(cur, (r) => r.plays), prevPlays) },
+    { key: "uniqueListeners", label: "独立听众", value: sum(cur, (r) => r.uniqueListeners), deltaPct: pct(sum(cur, (r) => r.uniqueListeners), prevPlays > 0 ? sum(prev, (r) => r.uniqueListeners) : null) },
+    { key: "listeningSeconds", label: "收听时长（秒）", value: curPlayed, deltaPct: pct(curPlayed, prevPlays > 0 ? sum(prev, (r) => r.listeningSeconds) : null) },
+    { key: "avgCompletionRate", label: "平均完成率", value: Number(curRate.toFixed(4)), deltaPct: pct(curRate, prevPlays > 0 ? prevRate : null) },
+    { key: "newSubscriptions", label: "新增订阅", value: sum(cur, (r) => r.newSubscriptions), deltaPct: pct(sum(cur, (r) => r.newSubscriptions), prevPlays > 0 ? sum(prev, (r) => r.newSubscriptions) : null) },
+    { key: "connectionRequests", label: "连接请求数", value: sum(cur, (r) => r.connectionRequests), deltaPct: pct(sum(cur, (r) => r.connectionRequests), prevPlays > 0 ? sum(prev, (r) => r.connectionRequests) : null) },
   ];
   return cards.map((m) => ({ ...EMPTY, ...m }));
 }

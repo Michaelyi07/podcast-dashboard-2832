@@ -17,10 +17,10 @@ import * as echarts from "echarts";
 const { Title } = Typography;
 
 const COLUMN_OPTIONS = [
-  { value: "", label: "All columns" },
-  { value: "interview", label: "Interview" },
-  { value: "story", label: "Story" },
-  { value: "tutorial", label: "Tutorial" },
+  { value: "", label: "全部栏目" },
+  { value: "interview", label: "访谈" },
+  { value: "story", label: "故事" },
+  { value: "tutorial", label: "教程" },
 ];
 
 export default function PodcastDashboard() {
@@ -47,15 +47,15 @@ export default function PodcastDashboard() {
   const selectedEpisode = MOCK_EPISODES.find((e) => e.episodeId === selectedEpisodeId) ?? null;
 
   const trendOption: echarts.EChartsOption = {
-    title: { text: "Daily trend: plays vs unique listeners", left: "center", textStyle: { fontSize: 14 } },
+    title: { text: "每日趋势：播放量 vs 独立听众", left: "center", textStyle: { fontSize: 14 } },
     tooltip: { trigger: "axis" },
-    legend: { bottom: 0, data: ["plays", "unique listeners"] },
+    legend: { bottom: 0, data: ["播放量", "独立听众"] },
     grid: { top: 40, left: 56, right: 24, bottom: 48 },
     xAxis: { type: "category", data: daily.dates },
     yAxis: { type: "value" },
     series: [
-      { name: "plays", type: "line", data: daily.plays, smooth: true },
-      { name: "unique listeners", type: "line", data: daily.listeners, smooth: true },
+      { name: "播放量", type: "line", data: daily.plays, smooth: true },
+      { name: "独立听众", type: "line", data: daily.listeners, smooth: true },
     ],
   };
 
@@ -63,7 +63,7 @@ export default function PodcastDashboard() {
 
   return (
     <div style={{ padding: 24 }} data-testid="podcast-dashboard">
-      <Title level="h4">Podcast content dashboard</Title>
+      <Title level="h4">播客内容看板</Title>
 
       <Space style={{ marginBottom: 16 }} size="medium">
         <div data-testid="range-selector">
@@ -74,9 +74,9 @@ export default function PodcastDashboard() {
             setPage(1);
           }}
           options={[
-            { value: "7d", label: "Last 7 days" },
-            { value: "30d", label: "Last 30 days" },
-            { value: "custom", label: "Custom range" },
+            { value: "7d", label: "近 7 天" },
+            { value: "30d", label: "近 30 天" },
+            { value: "custom", label: "自定义" },
           ]}
           style={{ width: 180 }}
         />
@@ -107,16 +107,16 @@ export default function PodcastDashboard() {
 
       <MetricCards metrics={metrics} />
 
-      <Card title={emptySeries ? "Daily trend (no data in this range)" : "Daily trend"} bordered style={{ marginTop: 24 }}>
+      <Card title={emptySeries ? "每日趋势（该区间无数据）" : "每日趋势"} bordered style={{ marginTop: 24 }}>
         {emptySeries ? (
-          <Typography.Text theme="secondary">0 rows in this range — empty series, nothing to plot.</Typography.Text>
+          <Typography.Text theme="secondary">该区间 0 行数据——序列为空，无可绘制内容。</Typography.Text>
         ) : (
           <TrendChart option={trendOption} height={340} ariaLabel="daily two-series trend" />
         )}
       </Card>
 
       <Card
-        title="Per-episode ranking (sorted before pagination)"
+        title="单期排行（先排序后分页）"
         bordered
         style={{ marginTop: 24 }}
       >
@@ -128,9 +128,9 @@ export default function PodcastDashboard() {
               setPage(1);
             }}
             options={[
-              { value: "plays", label: "Sort by plays" },
-              { value: "completionRate", label: "Sort by completion rate" },
-              { value: "connectionRequests", label: "Sort by connection requests" },
+              { value: "plays", label: "按播放量排序" },
+              { value: "completionRate", label: "按完成率排序" },
+              { value: "connectionRequests", label: "按连接请求数排序" },
             ]}
             style={{ width: 260 }}
             data-testid="ranking-sort"
