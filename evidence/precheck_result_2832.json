@@ -1,0 +1,17 @@
+{
+  "ts": "2026-12-13T06:02:31+00:00",
+  "http": 200,
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": null,
+      "defects": [],
+      "critic": {
+        "error": true,
+        "reason": "all critic lenses failed to run (outage)"
+      },
+      "note": "deterministic checks passed; the LLM critic could not run — this is NOT a fail"
+    },
+    "error": null
+  }
+}

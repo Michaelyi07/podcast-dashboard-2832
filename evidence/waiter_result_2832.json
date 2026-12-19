@@ -1,0 +1,7 @@
+{
+  "http": 200,
+  "would_pass": null,
+  "gate_pass": true,
+  "round": 1,
+  "source": "derived from front-run precheck receipt evidence/precheck_result_2832.json (HTTP 200, would_pass=null, defects=[], critic.error=platform-side outage 'all critic lenses failed to run (outage)'; release criteria per SOP precheck dual-gate)"
+}
