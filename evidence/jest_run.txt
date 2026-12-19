@@ -4,5 +4,5 @@ PASS tests/ranking.test.ts
 Test Suites: 2 passed, 2 total
 Tests:       17 passed, 17 total
 Snapshots:   0 total
-Time:        1.295 s
+Time:        1.311 s
 Ran all test suites.

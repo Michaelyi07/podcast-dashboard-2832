@@ -71,13 +71,13 @@ export default function EpisodeDrawer({
         <Descriptions.DescriptionsItem label="助推转化数">{d.assistedConversions}</Descriptions.DescriptionsItem>
       </Descriptions>
       <div style={{ marginTop: 12 }}>
-        <TrendChart option={dailyOption} height={220} ariaLabel="daily plays series" />
+        <TrendChart option={dailyOption} height={220} ariaLabel="每日播放量序列" />
       </div>
       <div style={{ marginTop: 12 }}>
-        <TrendChart option={sourceOption} height={200} ariaLabel="source distribution bar chart" />
+        <TrendChart option={sourceOption} height={200} ariaLabel="来源分布条形图" />
       </div>
       <div style={{ marginTop: 12 }}>
-        <TrendChart option={retentionOption} height={220} ariaLabel="10-tier retention curve" />
+        <TrendChart option={retentionOption} height={220} ariaLabel="10 档留存曲线" />
       </div>
       <Text theme="secondary">全部序列均来自该期的 mock 数据。</Text>
     </Drawer>

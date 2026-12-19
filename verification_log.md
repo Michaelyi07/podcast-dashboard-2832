@@ -3,7 +3,7 @@
 All records below are real commands and raw console outputs (copy-paste, not
 rewritten); environment and versions noted per section.
 
-## 1. Jest unit suite (AC1 / AC2)
+## 1. Jest unit suite (AC1 / AC2) — v1 时点记录（返工轮 1 后为 17 passed，见 §5）
 
 - File: `evidence/jest_run.txt`
 - Command: `npx jest` (repo root)
@@ -31,7 +31,7 @@ rewritten); environment and versions noted per section.
   - `dist/index.html` verbatim (script/stylesheet paths are local `/assets/...`)
 - Environment: Node v22.23.4, vite 5.4.x, typescript 5.5.4
 
-## 4. AC1 recording + screenshots (real browser)
+## 4. AC1 recording + screenshots (real browser) — v1 时点记录（返工轮 1 已重采，见 §5）
 
 - Command: `npm run preview -- --port 4199 --strictPort` then
   `python tools/record_demo.py 4199` (Playwright 1.62.0, bundled Chromium,
@@ -54,6 +54,6 @@ rewritten); environment and versions noted per section.
 
 1. TDesign 样式引入（`src/main.tsx` 引入 `tdesign-react/es/style/index.css`）→ `npm run build` 构建成功（✓ built in 50.61s），样式打进 dist（Card/Select/Table/Drawer 按 TDesign 渲染，抽屉带遮罩与定位）。
 2. 环比 mock 前置数据（fixtures.ts 增加上一周期 2029-12-02..2029-12-31 = 850/天）→ `npx jest` → **17 passed**（新增断言：7d/30d 全部 6 卡 deltaPct 非 null；30d plays 环比 9.8%）。
-3. 界面文案中文化（时间区间「近 7 天/近 30 天/自定义」、外部托管标注「外部托管，仅统计页面与外链点击」按订单原文）→ 重截图 3 张 + 重录屏（Playwright 真浏览器，`screen_recording.webm` 1,693,460 bytes：近 7 天 → 近 30 天切换播放量 7,000 → 28,000、环比 ▲9.8% 环比、趋势图重绘、抽屉开/关、切回近 7 天）。
+3. 界面文案中文化（时间区间「近 7 天/近 30 天/自定义」、外部托管标注「外部托管，仅统计页面与外链点击」按订单原文）→ 重截图 3 张 + 重录屏（Playwright 真浏览器，`screen_recording.webm` 1,665,595 bytes：近 7 天 → 近 30 天切换播放量 7,000 → 28,000、环比 ▲9.8% 环比、趋势图重绘、抽屉开/关、切回近 7 天）。
 4. AC3 闸重跑：`node tools/verify_gates.mjs` → ALL GATES: PASS；`grep_dist_log.txt` 重建（原始行数 11，全部为包内字符串常量；资源加载闸零命中）。
 - 环境：Node v22.23.4 / vite 5.4.x / jest 29.7.0 / Playwright 1.66.1 / Windows

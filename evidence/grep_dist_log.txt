@@ -5,13 +5,13 @@ $ grep -RInE "https?://|cdn\.|unpkg|jsdelivr" dist/ | wc -l  (committed command,
 11
 
 === URL census of every https?:// match in dist/ (uniq -c, sorted):
-      4 dist/assets/index-DlYe6OSh.js:http://www.w3.org/2000/svg
-      2 dist/assets/index-DlYe6OSh.js:http://jedwatson.github.io/classnames
-      1 dist/assets/index-DlYe6OSh.js:https://reactjs.org/docs/error-decoder.html?invariant=
-      1 dist/assets/index-DlYe6OSh.js:http://www.w3.org/1999/xhtml
-      1 dist/assets/index-DlYe6OSh.js:https://github.com/facebook/regenerator/blob/main/LICENSE
-      1 dist/assets/index-DlYe6OSh.js:http://fb.me/use-check-prop-types
-      1 dist/assets/index-DlYe6OSh.js:https://github.com/ecomfe/zrender/blob/master/LICENSE.txt
+      4 dist/assets/index-CcjKJOLy.js:http://www.w3.org/2000/svg
+      2 dist/assets/index-CcjKJOLy.js:http://jedwatson.github.io/classnames
+      1 dist/assets/index-CcjKJOLy.js:https://reactjs.org/docs/error-decoder.html?invariant=
+      1 dist/assets/index-CcjKJOLy.js:http://www.w3.org/1999/xhtml
+      1 dist/assets/index-CcjKJOLy.js:https://github.com/facebook/regenerator/blob/main/LICENSE
+      1 dist/assets/index-CcjKJOLy.js:http://fb.me/use-check-prop-types
+      1 dist/assets/index-CcjKJOLy.js:https://github.com/ecomfe/zrender/blob/master/LICENSE.txt
 
 === classification: every match is a non-network string constant inside bundled libraries:
   - W3C XML/SVG namespace identifiers (spec constants used by the DOM layer)
@@ -30,7 +30,7 @@ exit code: 1  (1 = zero matches, fail-closed gate passes)
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>播客内容看板</title>
-    <script type="module" crossorigin src="/assets/index-DlYe6OSh.js"></script>
+    <script type="module" crossorigin src="/assets/index-CcjKJOLy.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-D9jOmyes.css">
   </head>
   <body>

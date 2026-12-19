@@ -111,7 +111,7 @@ export default function PodcastDashboard() {
         {emptySeries ? (
           <Typography.Text theme="secondary">该区间 0 行数据——序列为空，无可绘制内容。</Typography.Text>
         ) : (
-          <TrendChart option={trendOption} height={340} ariaLabel="daily two-series trend" />
+          <TrendChart option={trendOption} height={340} ariaLabel="每日双序列趋势" />
         )}
       </Card>
 
