@@ -1,0 +1,7 @@
+{
+ "ts": "2026-12-19T15:52:19",
+ "pid": 2832,
+ "gate": "G3 pytest-only limitation",
+ "verdict": "exception per SOP #2832 pitfall row 5",
+ "consistency": "README 17 passed / verification_log round-1 17 passed / evidence/jest_run.txt 17 passed / solution_text 17 passed"
+}
